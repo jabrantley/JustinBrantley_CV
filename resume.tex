@@ -1,0 +1,42 @@
+% !TEX program = xelatex
+% !TeX encoding = UTF-8
+%% Industry resume -- content-development draft; no page limit yet.
+%% Build: `make` (XeLaTeX via latexmk).
+\documentclass{resume}
+
+\hypersetup{pdftitle={Justin A. Brantley -- Resume},pdfauthor={Justin A. Brantley}}
+
+%% TODO workflow: search for \resumeTODO in sections/*.tex.
+%% Replace each prompt with verified content, or delete it if not applicable.
+%% Examples inside prompts are suggestions, not claims of experience.
+\newcommand{\resumeTODO}[1]{{\small\color{linkblue}\textbf{[TODO:} #1\textbf{]}}}
+
+\name{Justin A. Brantley, Ph.D.}
+\tagline{Data Scientist \textbar{} Model Development for Sports, Human Movement, and Sensor Data}
+\contact{%
+  \ci{F041}{Dallas--Fort Worth, TX}%
+  \ci{F095}{505.321.3366}%
+  \ci{F1FA}{\href{mailto:justin.alexander.brantley@gmail.com}{justin.alexander.brantley@gmail.com}}%
+  \ci{F09B}{\href{https://github.com/jabrantley}{jabrantley}}}
+
+\begin{document}
+\makecvheader
+
+\cvtag{\color{emphasis}Open source code: \href{https://github.com/jabrantley}{\hspace{1mm}\large\faicon{F09B}}}\cvtag{Publications: \href{https://scholar.google.com/citations?hl=en&user=6Bj2LDoAAAAJ}{Google Scholar}}
+
+\par\smallskip
+
+\cvsection{Summary}
+\input{sections/summary}
+
+\cvsection{Technical Skills}
+\input{sections/skills}
+
+\cvsection{Experience}
+\input{sections/experience}
+
+\cvsection{Education}
+\input{sections/education}
+
+%% Optional: \cvsection{Selected Publications}\input{sections/publications}  (adds ~1/4 page)
+\end{document}

@@ -1,0 +1,14 @@
+build/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.xdv
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+.DS_Store
+*.synctex*
+/resume.pdf

@@ -1,21 +1,39 @@
-# JustinBrantley_CV
+# Justin A. Brantley — Résumé
 
-This is the Latex file for my personal CV/resume. It is basically a Frankenstein version of the [Alta CV](https://github.com/liantze/AltaCV) template with some substantial changes that added new section types and slightly different formatting. Unfortunately, I added this project to github after I had done the majority of the major surgical operations so that versioning history is lost. I tried to annotate most of the changes in the .cls file with a `% JB Edit` comment. 
+[**View or download the résumé (PDF)**](JustinBrantley_Resume.pdf)
 
-Some important things to note:
+[![Résumé — page 1](images/resume_preview-1.png)](JustinBrantley_Resume.pdf)
+[![Résumé — page 2](images/resume_preview-2.png)](JustinBrantley_Resume.pdf)
 
-- The `main.tex` file is the main file,... as you might have guessed.
-- The individual sections within the CV are in individual `.tex` files in the `/sections` folder. I did it this way so that I can easily change the order or content of the CV.
-- There is a boolean, `\newif\iftwopage`, that allows me to toggle between a two page resume and a full CV be setting  `\twopagetrue` or `\twopagefalse`. 
+The full academic CV is preserved in [academic-cv/](academic-cv/), including its [compiled PDF](academic-cv/JustinBrantley_Full_CV.pdf).
 
-I've included a copy of my 2-page resume/CV and full CV for reference, but here is a preview of the full CV
+## Build the résumé
 
-<p align="left">
-   <img src="https://github.com/jabrantley/JustinBrantley_CV/blob/main/images/fullcv_preview.png" width=500 />
-<p> 
-  
-And here is the 2-page resume:
+Requires XeLaTeX and `latexmk`. The fonts used by the résumé (Roboto and FontAwesome) are bundled in `fonts/`.
 
-<p align="left">
-  <img src="https://github.com/jabrantley/JustinBrantley_CV/blob/main/images/resume_preview.png" width=500 />
-<p>
+```sh
+make          # builds into build/ and exports JustinBrantley_Resume.pdf
+make preview  # refreshes the README page images from the exported PDF
+make clean    # removes temporary build files; keeps the exported PDF and previews
+```
+
+`make preview` requires Poppler's `pdftoppm`. Run it after compiling changes so the README and PDF stay in sync.
+
+On Overleaf, set the compiler to XeLaTeX and the main document to `resume.tex`.
+
+## Layout
+
+| Path | Purpose |
+| --- | --- |
+| `JustinBrantley_Resume.pdf` | Current compiled résumé; stable filename for sharing |
+| `images/resume_preview-*.png` | Page previews displayed above |
+| `resume.tex` | Entry point: header and section inputs |
+| `resume.cls` | Single-column résumé class |
+| `sections/` | Summary, experience, education, skills, and optional authored sections |
+| `fonts/` | Bundled Roboto and FontAwesome fonts used by the résumé |
+| `academic-cv/` | Self-contained legacy academic CV, sources, and authored résumé archive |
+| `build/` | Ignored temporary compilation files |
+
+To tailor for a role, edit `sections/summary.tex` and reorder or trim bullets in `sections/experience.tex` and rows in `sections/skills.tex`.
+
+Build the legacy academic CV from inside `academic-cv/` with XeLaTeX/Biber.
